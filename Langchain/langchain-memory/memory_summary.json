@@ -1,0 +1,91 @@
+{
+  "memory_type": "summary",
+  "messages": [
+    {
+      "type": "ai",
+      "content": "I have saved your boyfriend's name. What else can I do for you?",
+      "timestamp": "2025-10-02T00:14:20.394293"
+    },
+    {
+      "type": "human",
+      "content": "what is japan capital",
+      "timestamp": "2025-10-02T00:14:20.394339"
+    },
+    {
+      "type": "ai",
+      "content": "The capital of Japan is Tokyo.",
+      "timestamp": "2025-10-02T00:14:20.394344"
+    },
+    {
+      "type": "human",
+      "content": "tofu is made of",
+      "timestamp": "2025-10-02T00:14:20.394348"
+    },
+    {
+      "type": "ai",
+      "content": "Tofu is made by coagulating soy milk and then pressing the resulting curds into solid white blocks.",
+      "timestamp": "2025-10-02T00:14:20.394351"
+    },
+    {
+      "type": "human",
+      "content": "Calculate the square root of 144, then tell me a fact about that number, then save a note about it",
+      "timestamp": "2025-10-02T00:14:20.394355"
+    },
+    {
+      "type": "ai",
+      "content": "The square root of 144 is 12. 12 is the natural number following 11 and preceding 13. A note has been saved regarding this.",
+      "timestamp": "2025-10-02T00:14:20.394359"
+    },
+    {
+      "type": "human",
+      "content": "Save preference: I love machine learning, then recall my preference, then find Wikipedia info about that topic",
+      "timestamp": "2025-10-02T00:14:20.394363"
+    },
+    {
+      "type": "ai",
+      "content": "Your preference \"I love machine learning\" has been saved and recalled. Machine learning (ML) is a field of study in artificial intelligence concerned with the development and study of statistical algorithms that can learn from data and generalise to unseen data, and thus perform tasks without explicit instructions. Advances in deep learning have allowed neural networks to surpass many previous machine learning approaches in performance.",
+      "timestamp": "2025-10-02T00:14:20.394366"
+    },
+    {
+      "type": "human",
+      "content": "perform agent introspection",
+      "timestamp": "2025-10-02T00:14:20.394370"
+    },
+    {
+      "type": "ai",
+      "content": "Agent Status: Type: LangChain ReAct Agent, Model: Gemini 2.5 Flash, Memory: summary (9 messages), Queries: 6, Tool Calls: 10, Errors: 0, Uptime: 0:08:46, Storage: 2 memory items, 6 tool results.",
+      "timestamp": "2025-10-02T00:14:20.394374"
+    },
+    {
+      "type": "human",
+      "content": "Remember that I am a software developer working on AI projects",
+      "timestamp": "2025-10-02T00:14:20.394378"
+    },
+    {
+      "type": "ai",
+      "content": "I have remembered that you are a software developer working on AI projects.",
+      "timestamp": "2025-10-02T00:14:20.394382"
+    },
+    {
+      "type": "human",
+      "content": "Get weather for Tokyo, find Wikipedia info about Tokyo, then calculate temperature in Fahrenheit if it was 10 degrees warmer",
+      "timestamp": "2025-10-02T00:14:20.394386"
+    },
+    {
+      "type": "ai",
+      "content": "The weather in Tokyo is partly cloudy, 23C (74F), 67% humidity. Tokyo is the capital and most populous city in Japan, with over 14 million people. If it were 10 degrees warmer, the temperature would be 91.4F.",
+      "timestamp": "2025-10-02T00:14:20.394389"
+    },
+    {
+      "type": "human",
+      "content": "try to get weather for \"InvalidCityName123\" and handle any errors gracefully",
+      "timestamp": "2025-10-02T00:14:20.394393"
+    },
+    {
+      "type": "ai",
+      "content": "I tried to get the weather for \"InvalidCityName123\", but the weather information could not be found for that city.",
+      "timestamp": "2025-10-02T00:14:20.394397"
+    }
+  ],
+  "saved_at": "2025-10-02T00:14:20.394401"
+}

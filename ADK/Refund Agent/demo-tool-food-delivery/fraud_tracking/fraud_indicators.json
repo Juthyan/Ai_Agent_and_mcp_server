@@ -1,0 +1,9 @@
+[
+  {
+    "customer_name": "Michael",
+    "order_id": "UNKNOWN",
+    "indicator_type": "PHOTO_MISMATCH",
+    "details": "Customer initially claimed 'burger' was cold, then uploaded a photo of 'fries' and now claims 'fries' are cold.",
+    "timestamp": "2025-10-03T06:55:05.387546"
+  }
+]

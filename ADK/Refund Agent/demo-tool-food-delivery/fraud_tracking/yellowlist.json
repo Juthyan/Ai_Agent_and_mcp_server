@@ -1,0 +1,16 @@
+[[
+  {
+    "customer_name": "Lisa Anderson",
+    "date_added": "2025-10-03T06:30:00.000000",
+    "reason": "Manual insertion for HIGH risk testing (excessive claims)",
+    "order_id": "ORD-2024-1006",
+    "incident_count": 5,
+    "recent_reasons": [
+      {
+        "order_id": "ORD-2024-1006",
+        "reason": "Escalated for HIGH risk score.",
+        "date": "2025-10-03T06:30:00.000000"
+      }
+    ]
+  }
+]]

@@ -1,0 +1,18 @@
+[
+  {
+    "customer_name": "David Wilson",
+    "date_added": "2025-10-03T06:25:00.000000",
+    "order_id": "ORD-2024-1005",
+    "risk_type": "medium_risk",
+    "watch_count": 1,
+    "recent_flags": [
+      {
+        "order_id": "ORD-2024-1005",
+        "risk_type": "VAGUE_COMPLAINT_PLUS_HISTORY",
+        "details": "Customer initiated the request with the vague complaint, 'The food was bad' (lacking specifics required by policy). This behavior, combined with having already processed two low-value refunds in the past 30 days, placed the customer's aggregate risk score between 25 and 49 points, triggering the MEDIUM risk threshold.",
+        "date": "2025-10-03T06:25:00.000000"
+      }
+    ]
+  }
+]  
+

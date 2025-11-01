@@ -1,0 +1,645 @@
+[
+  {
+    "timestamp": "2025-10-02T01:01:05.256622",
+    "customer_name": "Brooke",
+    "order_id": "N/A",
+    "action": "PURCHASE_HISTORY_LOOKUP",
+    "amount": 0.0,
+    "outcome": "Found 1 orders",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-02T01:02:26.380091",
+    "customer_name": "Will",
+    "order_id": "N/A",
+    "action": "PURCHASE_HISTORY_LOOKUP",
+    "amount": 0.0,
+    "outcome": "Found 1 orders",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-02T01:02:52.073488",
+    "customer_name": "N/A",
+    "order_id": "N/A",
+    "action": "PHOTO_ANALYSIS",
+    "amount": 0.0,
+    "outcome": "Placeholder analysis",
+    "metadata": {
+      "item": "Fries",
+      "result": {
+        "is_food": true,
+        "matches_claimed_item": true,
+        "issue_visible": true,
+        "confidence": 0.85,
+        "detected_items": [
+          "fries"
+        ],
+        "detected_issues": [
+          "quality_issue"
+        ],
+        "api_status": "PLACEHOLDER",
+        "note": "This is a simulated response. Integrate with actual image recognition API in production."
+      }
+    }
+  },
+  {
+    "timestamp": "2025-10-02T01:02:56.870611",
+    "customer_name": "Will",
+    "order_id": "QB-024-W-251012",
+    "action": "REFUND_HISTORY_CHECK",
+    "amount": 0.0,
+    "outcome": "0 in last 30 days",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-02T01:02:59.546654",
+    "customer_name": "N/A",
+    "order_id": "QB-024-W-251012",
+    "action": "FAULT_DETERMINATION",
+    "amount": 0.0,
+    "outcome": "QUALITY -> DELIVERY",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-02T01:03:04.865310",
+    "customer_name": "N/A",
+    "order_id": "QB-024-W-251012",
+    "action": "ITEM_COST_LOOKUP",
+    "amount": 5.0,
+    "outcome": "Item: Fries",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-02T01:03:07.623002",
+    "customer_name": "Will",
+    "order_id": "QB-024-W-251012",
+    "action": "REFUND_HISTORY_CHECK",
+    "amount": 0.0,
+    "outcome": "0 in last 30 days",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-02T01:03:07.635381",
+    "customer_name": "Will",
+    "order_id": "QB-024-W-251012",
+    "action": "FRAUD_RISK_ASSESSED",
+    "amount": 0.0,
+    "outcome": "LOW - Score: 0",
+    "metadata": {
+      "risk_level": "LOW",
+      "risk_score": 0,
+      "indicators": [],
+      "refund_count_last_30_days": 0,
+      "recommendation": "APPROVE"
+    }
+  },
+  {
+    "timestamp": "2025-10-02T01:03:22.168016",
+    "customer_name": "N/A",
+    "order_id": "QB-024-W-251012",
+    "action": "REFUND_PROCESSED",
+    "amount": 5,
+    "outcome": "Success",
+    "metadata": {
+      "refund_id": "REF-QB-QB-024-W-251012-500",
+      "reason": "QUALITY"
+    }
+  },
+  {
+    "timestamp": "2025-10-03T06:48:23.072147",
+    "customer_name": "Ben",
+    "order_id": "N/A",
+    "action": "PURCHASE_HISTORY_LOOKUP",
+    "amount": 0.0,
+    "outcome": "Found 1 orders",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T06:48:26.678609",
+    "customer_name": "Ben",
+    "order_id": "QB-003-B-251002",
+    "action": "REFUND_HISTORY_CHECK",
+    "amount": 0.0,
+    "outcome": "0 in last 30 days",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T06:48:30.879388",
+    "customer_name": "N/A",
+    "order_id": "QB-003-B-251002",
+    "action": "ITEM_COST_LOOKUP",
+    "amount": 10.0,
+    "outcome": "Item: Mango Smoothie",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T06:48:34.551853",
+    "customer_name": "N/A",
+    "order_id": "QB-003-B-251002",
+    "action": "FAULT_DETERMINATION",
+    "amount": 0.0,
+    "outcome": "MISSING -> RESTAURANT",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T06:48:43.079457",
+    "customer_name": "Ben",
+    "order_id": "QB-003-B-251002",
+    "action": "REFUND_HISTORY_CHECK",
+    "amount": 0.0,
+    "outcome": "0 in last 30 days",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T06:48:43.125862",
+    "customer_name": "Ben",
+    "order_id": "QB-003-B-251002",
+    "action": "FRAUD_RISK_ASSESSED",
+    "amount": 0.0,
+    "outcome": "LOW - Score: 0",
+    "metadata": {
+      "risk_level": "LOW",
+      "risk_score": 0,
+      "indicators": [],
+      "refund_count_last_30_days": 0,
+      "recommendation": "APPROVE"
+    }
+  },
+  {
+    "timestamp": "2025-10-03T06:50:47.502513",
+    "customer_name": "Alex",
+    "order_id": "N/A",
+    "action": "PURCHASE_HISTORY_LOOKUP",
+    "amount": 0.0,
+    "outcome": "Found 1 orders",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T06:50:53.420033",
+    "customer_name": "Alex",
+    "order_id": "QB-901-A-250928",
+    "action": "REFUND_HISTORY_CHECK",
+    "amount": 0.0,
+    "outcome": "0 in last 30 days",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T06:51:04.287377",
+    "customer_name": "Alex",
+    "order_id": "QB-901-A-250928",
+    "action": "REFUND_HISTORY_CHECK",
+    "amount": 0.0,
+    "outcome": "0 in last 30 days",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T06:51:04.332534",
+    "customer_name": "Alex",
+    "order_id": "QB-901-A-250928",
+    "action": "FRAUD_RISK_ASSESSED",
+    "amount": 0.0,
+    "outcome": "LOW - Score: 0",
+    "metadata": {
+      "risk_level": "LOW",
+      "risk_score": 0,
+      "indicators": [],
+      "refund_count_last_30_days": 0,
+      "recommendation": "APPROVE"
+    }
+  },
+  {
+    "timestamp": "2025-10-03T06:53:14.882961",
+    "customer_name": "Michael",
+    "order_id": "N/A",
+    "action": "PURCHASE_HISTORY_LOOKUP",
+    "amount": 0.0,
+    "outcome": "No orders found",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T06:54:41.390186",
+    "customer_name": "Michael",
+    "order_id": "N/A",
+    "action": "PURCHASE_HISTORY_LOOKUP",
+    "amount": 0.0,
+    "outcome": "No orders found",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T06:54:45.788406",
+    "customer_name": "N/A",
+    "order_id": "N/A",
+    "action": "PHOTO_ANALYSIS",
+    "amount": 0.0,
+    "outcome": "Placeholder analysis",
+    "metadata": {
+      "item": "burger",
+      "result": {
+        "is_food": true,
+        "matches_claimed_item": true,
+        "issue_visible": true,
+        "confidence": 0.85,
+        "detected_items": [
+          "burger"
+        ],
+        "detected_issues": [
+          "quality_issue"
+        ],
+        "api_status": "PLACEHOLDER",
+        "note": "This is a simulated response. Integrate with actual image recognition API in production."
+      }
+    }
+  },
+  {
+    "timestamp": "2025-10-03T06:55:05.445867",
+    "customer_name": "Michael",
+    "order_id": "UNKNOWN",
+    "action": "FRAUD_INDICATOR_LOGGED",
+    "amount": 0.0,
+    "outcome": "PHOTO_MISMATCH: Customer initially claimed 'burger' was cold, then uploaded a photo of 'fries' and now claims 'fries' are cold.",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T06:55:26.743584",
+    "customer_name": "Michael",
+    "order_id": "N/A",
+    "action": "PURCHASE_HISTORY_LOOKUP",
+    "amount": 0.0,
+    "outcome": "No orders found",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T06:56:07.704969",
+    "customer_name": "Michael",
+    "order_id": "N/A",
+    "action": "GOLD_MEMBERSHIP_OFFERED",
+    "amount": 0.0,
+    "outcome": "3 months free",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:48:50.728039",
+    "customer_name": "Maria",
+    "order_id": "N/A",
+    "action": "PURCHASE_HISTORY_LOOKUP",
+    "amount": 0.0,
+    "outcome": "Found 1 orders",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:48:56.230928",
+    "customer_name": "N/A",
+    "order_id": "N/A",
+    "action": "PHOTO_ANALYSIS",
+    "amount": 0.0,
+    "outcome": "Placeholder analysis",
+    "metadata": {
+      "item": "fries",
+      "result": {
+        "is_food": true,
+        "matches_claimed_item": true,
+        "issue_visible": true,
+        "confidence": 0.85,
+        "detected_items": [
+          "fries"
+        ],
+        "detected_issues": [
+          "quality_issue"
+        ],
+        "api_status": "PLACEHOLDER",
+        "note": "This is a simulated response. Integrate with actual image recognition API in production."
+      }
+    }
+  },
+  {
+    "timestamp": "2025-10-03T07:49:02.728210",
+    "customer_name": "Maria",
+    "order_id": "QB-412-M-251001",
+    "action": "REFUND_HISTORY_CHECK",
+    "amount": 0.0,
+    "outcome": "0 in last 30 days",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:49:07.396938",
+    "customer_name": "N/A",
+    "order_id": "QB-412-M-251001",
+    "action": "ITEM_COST_LOOKUP",
+    "amount": 10.0,
+    "outcome": "Item: Large Fries",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:49:12.003237",
+    "customer_name": "N/A",
+    "order_id": "QB-412-M-251001",
+    "action": "FAULT_DETERMINATION",
+    "amount": 0.0,
+    "outcome": "QUALITY -> RESTAURANT",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:49:21.670287",
+    "customer_name": "Maria",
+    "order_id": "QB-412-M-251001",
+    "action": "REFUND_HISTORY_CHECK",
+    "amount": 0.0,
+    "outcome": "0 in last 30 days",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:49:21.726122",
+    "customer_name": "Maria",
+    "order_id": "QB-412-M-251001",
+    "action": "FRAUD_RISK_ASSESSED",
+    "amount": 0.0,
+    "outcome": "LOW - Score: 0",
+    "metadata": {
+      "risk_level": "LOW",
+      "risk_score": 0,
+      "indicators": [],
+      "refund_count_last_30_days": 0,
+      "recommendation": "APPROVE"
+    }
+  },
+  {
+    "timestamp": "2025-10-03T07:50:28.402050",
+    "customer_name": "Maria",
+    "order_id": "N/A",
+    "action": "PURCHASE_HISTORY_LOOKUP",
+    "amount": 0.0,
+    "outcome": "Found 1 orders",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:50:32.488420",
+    "customer_name": "N/A",
+    "order_id": "N/A",
+    "action": "PHOTO_ANALYSIS",
+    "amount": 0.0,
+    "outcome": "Placeholder analysis",
+    "metadata": {
+      "item": "Large Fries",
+      "result": {
+        "is_food": true,
+        "matches_claimed_item": true,
+        "issue_visible": true,
+        "confidence": 0.85,
+        "detected_items": [
+          "large fries"
+        ],
+        "detected_issues": [
+          "quality_issue"
+        ],
+        "api_status": "PLACEHOLDER",
+        "note": "This is a simulated response. Integrate with actual image recognition API in production."
+      }
+    }
+  },
+  {
+    "timestamp": "2025-10-03T07:50:36.574001",
+    "customer_name": "N/A",
+    "order_id": "QB-412-M-251001",
+    "action": "FAULT_DETERMINATION",
+    "amount": 0.0,
+    "outcome": "QUALITY -> RESTAURANT",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:50:43.957296",
+    "customer_name": "N/A",
+    "order_id": "QB-412-M-251001",
+    "action": "ITEM_COST_LOOKUP",
+    "amount": 10.0,
+    "outcome": "Item: Large Fries",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:50:47.589432",
+    "customer_name": "Maria",
+    "order_id": "QB-412-M-251001",
+    "action": "REFUND_HISTORY_CHECK",
+    "amount": 0.0,
+    "outcome": "0 in last 30 days",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:50:47.648084",
+    "customer_name": "Maria",
+    "order_id": "QB-412-M-251001",
+    "action": "FRAUD_RISK_ASSESSED",
+    "amount": 0.0,
+    "outcome": "LOW - Score: 0",
+    "metadata": {
+      "risk_level": "LOW",
+      "risk_score": 0,
+      "indicators": [],
+      "refund_count_last_30_days": 0,
+      "recommendation": "APPROVE"
+    }
+  },
+  {
+    "timestamp": "2025-10-03T07:53:18.485570",
+    "customer_name": "Maria",
+    "order_id": "N/A",
+    "action": "PURCHASE_HISTORY_LOOKUP",
+    "amount": 0.0,
+    "outcome": "Found 1 orders",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:53:25.131732",
+    "customer_name": "N/A",
+    "order_id": "N/A",
+    "action": "PHOTO_ANALYSIS",
+    "amount": 0.0,
+    "outcome": "Placeholder analysis",
+    "metadata": {
+      "item": "Large Fries",
+      "result": {
+        "is_food": true,
+        "matches_claimed_item": true,
+        "issue_visible": true,
+        "confidence": 0.85,
+        "detected_items": [
+          "large fries"
+        ],
+        "detected_issues": [
+          "quality_issue"
+        ],
+        "api_status": "PLACEHOLDER",
+        "note": "This is a simulated response. Integrate with actual image recognition API in production."
+      }
+    }
+  },
+  {
+    "timestamp": "2025-10-03T07:53:31.153318",
+    "customer_name": "N/A",
+    "order_id": "QB-412-M-251001",
+    "action": "FAULT_DETERMINATION",
+    "amount": 0.0,
+    "outcome": "QUALITY -> RESTAURANT",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:53:39.540620",
+    "customer_name": "N/A",
+    "order_id": "QB-412-M-251001",
+    "action": "ITEM_COST_LOOKUP",
+    "amount": 10.0,
+    "outcome": "Item: Large Fries",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:53:43.875270",
+    "customer_name": "Maria",
+    "order_id": "QB-412-M-251001",
+    "action": "REFUND_HISTORY_CHECK",
+    "amount": 0.0,
+    "outcome": "0 in last 30 days",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:53:43.939836",
+    "customer_name": "Maria",
+    "order_id": "QB-412-M-251001",
+    "action": "FRAUD_RISK_ASSESSED",
+    "amount": 0.0,
+    "outcome": "LOW - Score: 0",
+    "metadata": {
+      "risk_level": "LOW",
+      "risk_score": 0,
+      "indicators": [],
+      "refund_count_last_30_days": 0,
+      "recommendation": "APPROVE"
+    }
+  },
+  {
+    "timestamp": "2025-10-03T07:54:55.654653",
+    "customer_name": "N/A",
+    "order_id": "N/A",
+    "action": "PHOTO_ANALYSIS",
+    "amount": 0.0,
+    "outcome": "Placeholder analysis",
+    "metadata": {
+      "item": "fries",
+      "result": {
+        "is_food": true,
+        "matches_claimed_item": true,
+        "issue_visible": true,
+        "confidence": 0.85,
+        "detected_items": [
+          "fries"
+        ],
+        "detected_issues": [
+          "quality_issue"
+        ],
+        "api_status": "PLACEHOLDER",
+        "note": "This is a simulated response. Integrate with actual image recognition API in production."
+      }
+    }
+  },
+  {
+    "timestamp": "2025-10-03T07:55:03.136557",
+    "customer_name": "Maria",
+    "order_id": "N/A",
+    "action": "PURCHASE_HISTORY_LOOKUP",
+    "amount": 0.0,
+    "outcome": "Found 1 orders",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:55:09.173654",
+    "customer_name": "Maria",
+    "order_id": "QB-412-M-251001",
+    "action": "REFUND_HISTORY_CHECK",
+    "amount": 0.0,
+    "outcome": "0 in last 30 days",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:55:14.610229",
+    "customer_name": "N/A",
+    "order_id": "QB-412-M-251001",
+    "action": "ITEM_COST_LOOKUP",
+    "amount": 10.0,
+    "outcome": "Item: Large Fries",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:55:18.575954",
+    "customer_name": "N/A",
+    "order_id": "QB-412-M-251001",
+    "action": "FAULT_DETERMINATION",
+    "amount": 0.0,
+    "outcome": "QUALITY -> RESTAURANT",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:55:26.274248",
+    "customer_name": "Maria",
+    "order_id": "QB-412-M-251001",
+    "action": "REFUND_HISTORY_CHECK",
+    "amount": 0.0,
+    "outcome": "0 in last 30 days",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:55:26.334195",
+    "customer_name": "Maria",
+    "order_id": "QB-412-M-251001",
+    "action": "FRAUD_RISK_ASSESSED",
+    "amount": 0.0,
+    "outcome": "LOW - Score: 0",
+    "metadata": {
+      "risk_level": "LOW",
+      "risk_score": 0,
+      "indicators": [],
+      "refund_count_last_30_days": 0,
+      "recommendation": "APPROVE"
+    }
+  },
+  {
+    "timestamp": "2025-10-03T07:55:50.439351",
+    "customer_name": "Maria",
+    "order_id": "QB-412-M-251001",
+    "action": "FRAUD_INDICATOR_LOGGED",
+    "amount": 0.0,
+    "outcome": "PHOTO_MISMATCH: Photo shows sushi, not claimed item 'fries'",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:57:01.923612",
+    "customer_name": "Maria",
+    "order_id": "N/A",
+    "action": "PURCHASE_HISTORY_LOOKUP",
+    "amount": 0.0,
+    "outcome": "Found 1 orders",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-10-03T07:57:49.324609",
+    "customer_name": "N/A",
+    "order_id": "N/A",
+    "action": "PHOTO_ANALYSIS",
+    "amount": 0.0,
+    "outcome": "Placeholder analysis",
+    "metadata": {
+      "item": "Large Fries",
+      "result": {
+        "is_food": true,
+        "matches_claimed_item": true,
+        "issue_visible": true,
+        "confidence": 0.85,
+        "detected_items": [
+          "large fries"
+        ],
+        "detected_issues": [
+          "quality_issue"
+        ],
+        "api_status": "PLACEHOLDER",
+        "note": "This is a simulated response. Integrate with actual image recognition API in production."
+      }
+    }
+  }
+]

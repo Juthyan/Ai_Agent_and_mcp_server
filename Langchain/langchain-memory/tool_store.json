@@ -1,0 +1,63 @@
+{
+  "wiki_capital of Japan": {
+    "title": "Capital of Japan",
+    "summary": "The capital of Japan is Tokyo. Throughout history, the national capital of Japan has been in locations other than Tokyo. The oldest capital is Nara.",
+    "time": "2025-10-02T00:10:44.482682"
+  },
+  "wiki_tofu": {
+    "title": "Tofu",
+    "summary": "Tofu  or bean curd is a food prepared by coagulating soy milk and then pressing the resulting curds into solid white blocks of varying softness: silken, soft, firm, and extra firm. It originated in China and has been consumed for over 2,000 years. Tofu is a traditional component of many East Asian and Southeast Asian cuisines; in modern Western cooking, it is often used as a meat substitute.",
+    "time": "2025-10-02T00:12:00.262406"
+  },
+  "calc_2": {
+    "expr": "sqrt(144)",
+    "result": 12.0,
+    "time": "2025-10-02T00:12:56.422140"
+  },
+  "wiki_12 (number)": {
+    "title": "12 (number)",
+    "summary": "12 (twelve) is the natural number following 11 and preceding 13.",
+    "time": "2025-10-03T08:39:26.848892"
+  },
+  "note_4": {
+    "content": "The square root of 144 is 12. 12 is the natural number following 11 and preceding 13.",
+    "time": "2025-10-02 00:12:59"
+  },
+  "wiki_machine learning": {
+    "title": "Machine learning",
+    "summary": "Machine learning (ML) is a field of study in artificial intelligence concerned with the development and study of statistical algorithms that can learn from data and generalise to unseen data, and thus perform tasks without explicit instructions. Within a subdiscipline in machine learning, advances in the field of deep learning have allowed neural networks, a class of statistical algorithms, to surpass many previous machine learning approaches in performance.",
+    "time": "2025-10-03T08:52:57.678612"
+  },
+  "weather_Tokyo": {
+    "city": "Tokyo",
+    "desc": "Partly cloudy",
+    "temp_c": "24",
+    "temp_f": "75",
+    "humidity": "74",
+    "time": "2025-10-03T08:39:59.941319"
+  },
+  "wiki_Tokyo": {
+    "title": "Tokyo",
+    "summary": "Tokyo, officially the Tokyo Metropolis, is the capital and most populous city in Japan. With a population of over 14 million in the city proper in 2023, it is one of the most populous urban areas in the world. The Greater Tokyo Area, which includes Tokyo and parts of six neighboring prefectures, is the most populous metropolitan area in the world, with 41 million residents as of 2024.",
+    "time": "2025-10-03T08:40:03.181098"
+  },
+  "calc_8": {
+    "expr": "(23 + 10) * 9/5 + 32",
+    "result": 91.4,
+    "time": "2025-10-02T00:13:59.194393"
+  },
+  "calc_9": {
+    "expr": "sqrt(144)",
+    "result": 12.0,
+    "time": "2025-10-03T08:39:23.907719"
+  },
+  "note_10": {
+    "content": "The square root of 144 is 12. 12 is the natural number following 11 and preceding 13.",
+    "time": "2025-10-03 08:39:27"
+  },
+  "calc_11": {
+    "expr": "(24 + 10) * 9/5 + 32",
+    "result": 93.2,
+    "time": "2025-10-03T08:40:05.161998"
+  }
+}

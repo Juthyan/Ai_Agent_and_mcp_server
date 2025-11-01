@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LangChain Agent Demo - Complete Framework Showcase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2d3748;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px 20px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            color: #2d3748;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .framework-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge.memory { background: #e6f3ff; color: #0066cc; }
+        .badge.agent { background: #f0fff4; color: #00aa44; }
+        .badge.tools { background: #fff5f5; color: #cc0000; }
+        .badge.reasoning { background: #fffbf0; color: #cc6600; }
+
+        /* Main Layout */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 20px;
+            flex: 1;
+        }
+
+        /* Sidebar Panels */
+        .sidebar {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #4a5568;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        /* Memory Panel */
+        .memory-types {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .memory-btn {
+            padding: 10px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        .memory-btn:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        .memory-btn.active {
+            border-color: #667eea;
+            background: #edf2f7;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .memory-btn .type {
+            font-weight: 600;
+            display: block;
+        }
+
+        .memory-btn .desc {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        /* Agent Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 3px solid #667eea;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #718096;
+        }
+
+        /* Demo Actions */
+        .demo-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .demo-btn {
+            padding: 12px 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Chat Section */
+        .chat-section {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .chat-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .memory-indicator {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            min-height: 400px;
+            max-height: 500px;
+        }
+
+        /* Messages */
+        .message {
+            margin-bottom: 20px;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .message.assistant {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 14px 18px;
+            border-radius: 15px;
+            font-size: 14px;
+            line-height: 1.4;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.assistant .message-content {
+            background: #f8f9fa;
+            color: #2d3748;
+            border: 1px solid #e2e8f0;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-meta {
+            font-size: 11px;
+            opacity: 0.6;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        /* Welcome Screen */
+        .welcome {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .welcome h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        .langchain-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+        }
+
+        .feature-card .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .feature-card .title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2d3748;
+        }
+
+        .feature-card .desc {
+            font-size: 0.85rem;
+            color: #718096;
+        }
+
+        /* Input Section */
+        .input-section {
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .input-controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            padding: 6px 12px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 12px;
+            color: #4a5568;
+            transition: all 0.2s ease;
+        }
+
+        .ctrl-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .input-wrapper textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: none;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+            max-height: 100px;
+        }
+
+        .input-wrapper textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .send-btn {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            min-width: 80px;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 15px;
+            color: #667eea;
+        }
+
+        .loading.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #e2e8f0;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 18px;
+            background: #4299e1;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+            animation: slideInRight 0.3s ease-out;
+            max-width: 300px;
+            font-size: 14px;
+        }
+
+        .notification.error { background: #e53e3e; }
+        .notification.success { background: #38a169; }
+        .notification.info { background: #3182ce; }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .sidebar {
+                order: 2;
+            }
+            
+            .chat-section {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .framework-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .langchain-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .input-row {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .input-controls {
+                justify-content: center;
+            }
+        }
+
+        /* Scrollbar */
+        .chat-messages::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🤖 LangChain Agent Framework</h1>
+            <p>Complete demonstration of advanced AI agent capabilities with memory, reasoning, and tool integration</p>
+            <div class="framework-badges">
+                <div class="badge memory">🧠 7 Memory Types</div>
+                <div class="badge agent">⚡ ReAct Agent Pattern</div>
+                <div class="badge tools">🛠️ 8 Advanced Tools</div>
+                <div class="badge reasoning">🔗 Multi-Step Reasoning</div>
+            </div>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Left Sidebar - Memory & Controls -->
+            <div class="sidebar">
+                <h3>🧠 Memory Management</h3>
+                <div class="memory-types">
+                    <div class="memory-btn active" data-type="buffer">
+                        <span class="type">Buffer Memory</span>
+                        <span class="desc">Stores all messages</span>
+                    </div>
+                    <div class="memory-btn" data-type="window">
+                        <span class="type">Window Memory</span>
+                        <span class="desc">Last K interactions</span>
+                    </div>
+                    <div class="memory-btn" data-type="summary">
+                        <span class="type">Summary Memory</span>
+                        <span class="desc">Progressive summarization</span>
+                    </div>
+                    <div class="memory-btn" data-type="summary_buffer">
+                        <span class="type">Hybrid Memory</span>
+                        <span class="desc">Recent + summarized</span>
+                    </div>
+                    <div class="memory-btn" data-type="token_buffer">
+                        <span class="type">Token Memory</span>
+                        <span class="desc">Token-based limits</span>
+                    </div>
+                    <div class="memory-btn" data-type="vector">
+                        <span class="type">Vector Memory</span>
+                        <span class="desc">Semantic similarity</span>
+                    </div>
+                    <div class="memory-btn" data-type="file">
+                        <span class="type">File Memory</span>
+                        <span class="desc">Persistent storage</span>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 25px;">📊 Agent Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-queries">0</div>
+                        <div class="stat-label">Queries</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-tools">0</div>
+                        <div class="stat-label">Tool Calls</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-memory">0</div>
+                        <div class="stat-label">Messages</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-errors">0</div>
+                        <div class="stat-label">Errors</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center - Chat Interface -->
+            <div class="chat-section">
+                <div class="chat-header">
+                    <h2>💬 LangChain Agent Chat</h2>
+                    <div class="memory-indicator" id="memory-indicator">
+                        Current Memory: Buffer Memory
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Welcome Screen -->
+                    <div class="welcome" id="welcome-screen">
+                        <h2>🚀 LangChain Framework Demonstration</h2>
+                        <p>Explore advanced AI agent capabilities with persistent memory and tool integration</p>
+                        
+                        <div class="langchain-features">
+                            <div class="feature-card" onclick="demoFeature('memory_ops')">
+                                <span class="icon">🧠</span>
+                                <div class="title">Memory Operations</div>
+                                <div class="desc">Save, recall, and analyze conversation data</div>
+                            </div>
+                            <div class="feature-card" onclick="demoFeature('tool_chaining')">
+                                <span class="icon">⛓️</span>
+                                <div class="title">Tool Chaining</div>
+                                <div class="desc">Multi-step workflows with tool coordination</div>
+                            </div>
+                            <div class="feature-card" onclick="demoFeature('reasoning')">
+                                <span class="icon">🤔</span>
+                                <div class="title">Complex Reasoning</div>
+                                <div class="desc">ReAct pattern with thought processes</div>
+                            </div>
+                            <div class="feature-card" onclick="demoFeature('introspection')">
+                                <span class="icon">🔍</span>
+                                <div class="title">Agent Introspection</div>
+                                <div class="desc">Self-examination and capability analysis</div>
+                            </div>
+                            <div class="feature-card" onclick="demoFeature('context_aware')">
+                                <span class="icon">🎯</span>
+                                <div class="title">Context Awareness</div>
+                                <div class="desc">Reference previous conversations</div>
+                            </div>
+                            <div class="feature-card" onclick="demoFeature('api_integration')">
+                                <span class="icon">🌐</span>
+                                <div class="title">API Integration</div>
+                                <div class="desc">Wikipedia, Weather, Crypto data</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <span>Agent processing...</span>
+                </div>
+
+                <!-- Input Section -->
+                <div class="input-section">
+                    <div class="input-controls">
+                        <button class="ctrl-btn" onclick="clearMemory('conversation')">🗑️ Clear Chat</button>
+                        <button class="ctrl-btn" onclick="clearMemory('tools')">🧹 Clear Tools</button>
+                        <button class="ctrl-btn" onclick="clearMemory('all')">💥 Clear All</button>
+                        <button class="ctrl-btn" onclick="showMemoryInfo()">📊 Memory Info</button>
+                        <button class="ctrl-btn" onclick="showCapabilities()">🔧 Capabilities</button>
+                        <button class="ctrl-btn" onclick="showDetailedHistory()">📜 Full History</button>
+                    </div>
+                    
+                    <div class="input-row">
+                        <div class="input-wrapper">
+                            <textarea 
+                                id="message-input" 
+                                placeholder="Ask me anything or try: 'save preference Python', 'get weather for Tokyo', 'perform introspection'..."
+                                rows="1"
+                                onkeydown="handleKeyDown(event)"
+                                oninput="autoResize()"
+                            ></textarea>
+                        </div>
+                        <button class="send-btn" onclick="sendMessage()" id="send-btn">
+                            Send
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar - Demo Actions -->
+            <div class="sidebar">
+                <h3>🎪 Demo Actions</h3>
+                <div class="demo-actions">
+                    <button class="demo-btn" onclick="demoComplexReasoning()">
+                        🧠 Multi-Step Reasoning
+                    </button>
+                    <button class="demo-btn" onclick="demoMemoryChain()">
+                        🔗 Memory + Tool Chain
+                    </button>
+                    <button class="demo-btn" onclick="demoIntrospection()">
+                        🔍 Agent Introspection
+                    </button>
+                    <button class="demo-btn" onclick="demoContextAwareness()">
+                        🎯 Context Awareness
+                    </button>
+                    <button class="demo-btn" onclick="demoMemoryOperations()">
+                        💾 Memory Operations
+                    </button>
+                    <button class="demo-btn" onclick="demoToolChaining()">
+                        ⛓️ Advanced Tool Chain
+                    </button>
+                    <button class="demo-btn" onclick="demoErrorHandling()">
+                        🛡️ Error Handling
+                    </button>
+                    <button class="demo-btn" onclick="showFrameworkInfo()">
+                        📚 Framework Info
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let messageHistory = [];
+        let currentMemoryType = 'buffer';
+        let agentStats = { total_queries: 0, tool_calls: 0, memory_retrievals: 0, errors: 0 };
+
+        // Auto-resize textarea
+        function autoResize() {
+            const textarea = document.getElementById('message-input');
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 100) + 'px';
+        }
+
+        // Handle keyboard input
+        function handleKeyDown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        // Send message to agent
+        async function sendMessage() {
+            const input = document.getElementById('message-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            hideWelcome();
+            addMessage('user', message);
+            input.value = '';
+            autoResize();
+
+            showLoading(true);
+            const sendBtn = document.getElementById('send-btn');
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'Processing...';
+
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    addMessage('assistant', data.response);
+                    
+                    // Update stats if provided
+                    if (data.agent_stats) {
+                        updateStats(data.agent_stats);
+                    }
+                    
+                    // Update memory indicator
+                    if (data.memory_type) {
+                        updateMemoryIndicator(data.memory_type);
+                    }
+                } else {
+                    addMessage('assistant', `Error: ${data.error}`, true);
+                }
+            } catch (error) {
+                addMessage('assistant', `Network error: ${error.message}`, true);
+            } finally {
+                showLoading(false);
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'Send';
+                input.focus();
+            }
+        }
+
+        // Add message to chat
+        function addMessage(sender, content, isError = false) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+
+            const errorStyle = isError ? 'background: #fed7d7; color: #c53030; border-color: #feb2b2;' : '';
+
+            messageDiv.innerHTML = `
+                <div class="message-content" style="${errorStyle}">
+                    ${content.replace(/\n/g, '<br>')}
+                </div>
+                <div class="message-meta">${timeString}</div>
+            `;
+
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            messageHistory.push({
+                sender: sender,
+                content: content,
+                timestamp: now.toISOString(),
+                isError: isError
+            });
+        }
+
+        // Memory type switching
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.memory-btn').forEach(btn => {
+                btn.addEventListener('click', async function() {
+                    const memoryType = this.dataset.type;
+                    await switchMemoryType(memoryType);
+                });
+            });
+        });
+
+        async function switchMemoryType(memoryType) {
+            try {
+                const response = await fetch('/memory/switch', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ memory_type: memoryType })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    currentMemoryType = data.new_memory_type;
+                    updateMemoryIndicator(currentMemoryType);
+                    updateMemoryButtons(currentMemoryType);
+                    addMessage('assistant', data.result);
+                    showNotification(`Switched to ${memoryType} memory`, 'success');
+                } else {
+                    showNotification(`Error: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showNotification(`Network error: ${error.message}`, 'error');
+            }
+        }
+
+        function updateMemoryIndicator(memoryType) {
+            const indicator = document.getElementById('memory-indicator');
+            const typeNames = {
+                'buffer': 'Buffer Memory',
+                'window': 'Window Memory', 
+                'summary': 'Summary Memory',
+                'summary_buffer': 'Hybrid Memory',
+                'token_buffer': 'Token Memory',
+                'vector': 'Vector Memory',
+                'file': 'File Memory'
+            };
+            indicator.textContent = `Current Memory: ${typeNames[memoryType] || memoryType}`;
+        }
+
+        function updateMemoryButtons(activeType) {
+            document.querySelectorAll('.memory-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.type === activeType);
+            });
+        }
+
+        function updateStats(stats) {
+            document.getElementById('stat-queries').textContent = stats.total_queries || 0;
+            document.getElementById('stat-tools').textContent = stats.tool_calls || 0;
+            document.getElementById('stat-errors').textContent = stats.errors || 0;
+            document.getElementById('stat-memory').textContent = messageHistory.length;
+            agentStats = stats;
+        }
+
+        // Demo functions
+        function demoFeature(feature) {
+            const queries = {
+                'memory_ops': 'demonstrate memory operations with save and recall',
+                'tool_chaining': 'get weather for London then find Wikipedia info about London',
+                'reasoning': 'demonstrate reasoning with complex multi-step task',
+                'introspection': 'perform agent introspection',
+                'context_aware': 'remember that I like Python programming',
+                'api_integration': 'get Bitcoin price and save a note about it'
+            };
+            
+            if (queries[feature]) {
+                document.getElementById('message-input').value = queries[feature];
+                sendMessage();
+            }
+        }
+
+        function demoComplexReasoning() {
+            document.getElementById('message-input').value = 'Calculate the square root of 144, then tell me a fact about that number, then save a note about it';
+            sendMessage();
+        }
+
+        function demoMemoryChain() {
+            document.getElementById('message-input').value = 'Save preference: I love machine learning, then recall my preference, then find Wikipedia info about that topic';
+            sendMessage();
+        }
+
+        function demoIntrospection() {
+            document.getElementById('message-input').value = 'perform agent introspection';
+            sendMessage();
+        }
+
+        function demoContextAwareness() {
+            document.getElementById('message-input').value = 'Remember that I am a software developer working on AI projects';
+            sendMessage();
+        }
+
+        function demoMemoryOperations() {
+            document.getElementById('message-input').value = 'save key "favorite_language" value "Python" then recall favorite_language';
+            sendMessage();
+        }
+
+        function demoToolChaining() {
+            document.getElementById('message-input').value = 'Get weather for Tokyo, find Wikipedia info about Tokyo, then calculate temperature in Fahrenheit if it was 10 degrees warmer';
+            sendMessage();
+        }
+
+        function demoErrorHandling() {
+            document.getElementById('message-input').value = 'try to get weather for "InvalidCityName123" and handle any errors gracefully';
+            sendMessage();
+        }
+
+        // Information functions
+        async function showMemoryInfo() {
+            try {
+                const response = await fetch('/memory/info');
+                const data = await response.json();
+
+                if (response.ok) {
+                    const info = data.memory_info;
+                    const memoryText = `🧠 **Memory Analysis:**
+
+**Current Configuration:**
+• Type: ${info.memory_type}
+• Class: ${info.memory_class}
+• Total Messages: ${info.total_messages}
+
+**Agent Statistics:**
+• Total Queries: ${info.agent_stats.total_queries}
+• Tool Calls: ${info.agent_stats.tool_calls}
+• Errors: ${info.agent_stats.errors}
+
+**Memory Features:**
+${info.memory_features ? info.memory_features.map(f => `• ${f}`).join('\n') : 'Standard memory features'}
+
+**Tool Memory Items:** ${Object.keys(info.tool_memory || {}).length}
+**Custom Memory Items:** ${Object.keys(info.custom_memory || {}).length}`;
+
+                    addMessage('assistant', memoryText);
+                } else {
+                    showNotification(`Error: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showNotification(`Network error: ${error.message}`, 'error');
+            }
+        }
+
+        async function showCapabilities() {
+            try {
+                const response = await fetch('/langchain/capabilities');
+                const data = await response.json();
+
+                if (response.ok) {
+                    const caps = data.langchain_capabilities;
+                    const capText = `🚀 **LangChain Framework Capabilities:**
+
+**Core Architecture:**
+• Framework: ${caps.framework}
+• Agent Type: ${caps.agent_type}
+• LLM: ${caps.llm_integration}
+• Current Memory: ${caps.current_memory}
+
+**Available Memory Types:**
+${caps.memory_types_available.map(m => `• ${m}`).join('\n')}
+
+**Advanced Features:**
+${caps.advanced_features.map(f => `• ${f}`).join('\n')}
+
+**Demo Capabilities:**
+${caps.demonstration_capabilities.map(d => `• ${d}`).join('\n')}
+
+**Technical Specs:**
+• Max Iterations: ${caps.technical_specs.max_iterations}
+• Timeout: ${caps.technical_specs.timeout}s
+• Token Limit: ${caps.technical_specs.token_limit}
+• Streaming: ${caps.technical_specs.streaming}`;
+
+                    addMessage('assistant', capText);
+                } else {
+                    showNotification(`Error: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showNotification(`Network error: ${error.message}`, 'error');
+            }
+        }
+
+        async function showDetailedHistory() {
+            try {
+                const response = await fetch('/history/detailed');
+                const data = await response.json();
+
+                if (response.ok) {
+                    const history = data.detailed_history;
+                    const historyText = `📜 **Detailed Conversation History:**
+
+**Memory Configuration:**
+• Type: ${history.memory_type}
+• Total Messages: ${history.total_messages}
+
+**Recent Messages:**
+${history.messages.slice(-5).map((msg, i) => 
+    `${i + 1}. ${msg.type}: ${msg.content.substring(0, 80)}${msg.content.length > 80 ? '...' : ''}`
+).join('\n')}
+
+**Tool Memory:** ${Object.keys(history.tool_memory || {}).length} items
+**Custom Memory:** ${Object.keys(history.custom_memory || {}).length} items
+
+**Agent Statistics:**
+• Queries: ${history.agent_stats.total_queries}
+• Tool Calls: ${history.agent_stats.tool_calls}
+• Errors: ${history.agent_stats.errors}`;
+
+                    addMessage('assistant', historyText);
+                } else {
+                    showNotification(`Error: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showNotification(`Network error: ${error.message}`, 'error');
+            }
+        }
+
+        async function showFrameworkInfo() {
+            const frameworkText = `📚 **LangChain Framework Overview:**
+
+**What is LangChain?**
+LangChain is a framework for developing applications powered by language models. It enables building stateful, multi-step applications with memory and tool integration.
+
+**ReAct Agent Pattern:**
+• **Reasoning:** Think about the problem
+• **Acting:** Use tools to gather information
+• **Observing:** Process tool results
+• **Iterating:** Repeat until solved
+
+**Memory Types Demonstrated:**
+• **Buffer:** Stores all conversation history
+• **Window:** Keeps only recent K interactions
+• **Summary:** Progressively summarizes conversations
+• **Hybrid:** Combines recent + summarized history
+• **Token:** Manages memory within token limits
+• **Vector:** Uses embeddings for semantic search
+• **File:** Persistent storage across sessions
+
+**Key Benefits:**
+• Stateful conversations with persistent memory
+• Tool integration for external data access
+• Multi-step reasoning for complex tasks
+• Error handling and recovery mechanisms
+• Flexible memory management strategies
+• Context-aware responses
+
+**Use Cases:**
+• Intelligent chatbots with memory
+• Research assistants with tool access
+• Complex workflow automation
+• Data analysis with reasoning
+• Educational AI tutors`;
+
+            addMessage('assistant', frameworkText);
+        }
+
+        // Clear memory functions
+        async function clearMemory(clearType = 'conversation') {
+            const confirmMessages = {
+                'conversation': 'Clear conversation history?',
+                'tools': 'Clear tool memory?',
+                'all': 'Clear all memory and statistics?'
+            };
+
+            if (!confirm(confirmMessages[clearType])) return;
+
+            try {
+                const response = await fetch('/clear', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ clear_type: clearType })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    if (clearType === 'conversation' || clearType === 'all') {
+                        const messagesContainer = document.getElementById('chat-messages');
+                        messagesContainer.innerHTML = `
+                            <div class="welcome" id="welcome-screen">
+                                <h2>🆕 Fresh Start</h2>
+                                <p>Memory cleared! Ready for new conversations.</p>
+                            </div>
+                        `;
+                        messageHistory = [];
+                    }
+                    
+                    if (clearType === 'all') {
+                        updateStats({ total_queries: 0, tool_calls: 0, memory_retrievals: 0, errors: 0 });
+                    }
+                    
+                    showNotification(data.message, 'success');
+                } else {
+                    showNotification(`Error: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showNotification(`Network error: ${error.message}`, 'error');
+            }
+        }
+
+        // Utility functions
+        function hideWelcome() {
+            const welcome = document.getElementById('welcome-screen');
+            if (welcome && welcome.style.display !== 'none') {
+                welcome.style.display = 'none';
+            }
+        }
+
+        function showLoading(show) {
+            const loading = document.getElementById('loading');
+            loading.classList.toggle('show', show);
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('message-input').focus();
+            showNotification('🤖 LangChain Agent ready! Explore advanced AI capabilities.', 'success');
+            
+            // Load initial stats
+            updateStats({ total_queries: 0, tool_calls: 0, memory_retrievals: 0, errors: 0 });
+        });
+
+        // Handle page visibility
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                document.getElementById('message-input').focus();
+            }
+        });
+
+        // Auto-refresh stats periodically
+        setInterval(async function() {
+            try {
+                const response = await fetch('/memory/info');
+                const data = await response.json();
+                if (response.ok && data.memory_info.agent_stats) {
+                    updateStats(data.memory_info.agent_stats);
+                }
+            } catch (error) {
+                // Silent fail for periodic updates
+            }
+        }, 30000); // Update every 30 seconds
+    </script>
+</body>
+</html>

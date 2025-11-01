@@ -1,0 +1,16 @@
+{
+  "memory_type": "file",
+  "messages": [
+    {
+      "type": "human",
+      "content": "hi , save my boy friend name is Arun",
+      "timestamp": "2025-10-02T00:09:56.640571"
+    },
+    {
+      "type": "ai",
+      "content": "I have saved your boyfriend's name. What else can I do for you?",
+      "timestamp": "2025-10-02T00:09:56.640591"
+    }
+  ],
+  "saved_at": "2025-10-02T00:09:56.640596"
+}

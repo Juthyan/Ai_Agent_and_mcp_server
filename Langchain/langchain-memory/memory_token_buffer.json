@@ -1,0 +1,21 @@
+{
+  "memory_type": "token_buffer",
+  "messages": [
+    {
+      "type": "ai",
+      "content": "I have saved your boyfriend's name. What else can I do for you?",
+      "timestamp": "2025-10-02T00:11:40.903029"
+    },
+    {
+      "type": "human",
+      "content": "what is japan capital",
+      "timestamp": "2025-10-02T00:11:40.903060"
+    },
+    {
+      "type": "ai",
+      "content": "The capital of Japan is Tokyo.",
+      "timestamp": "2025-10-02T00:11:40.903070"
+    }
+  ],
+  "saved_at": "2025-10-02T00:11:40.903077"
+}

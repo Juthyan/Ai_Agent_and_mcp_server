@@ -1,0 +1,36 @@
+{
+  "memory_type": "buffer",
+  "messages": [
+    {
+      "type": "human",
+      "content": "Calculate the square root of 144, then tell me a fact about that number, then save a note about it",
+      "timestamp": "2025-10-03T08:47:38.070212"
+    },
+    {
+      "type": "ai",
+      "content": "The square root of 144 is 12. A fact about the number 12 is that it is the natural number following 11 and preceding 13. A note about this has been saved.",
+      "timestamp": "2025-10-03T08:47:38.070275"
+    },
+    {
+      "type": "human",
+      "content": "perform agent introspection",
+      "timestamp": "2025-10-03T08:47:38.070289"
+    },
+    {
+      "type": "ai",
+      "content": "Agent Status: Type: LangChain ReAct Agent, Model: Gemini 2.5 Flash, Memory: buffer (2 messages), Queries: 2, Tool Calls: 4, Errors: 0, Uptime: 0:00:11, Storage: 3 memory items, 11 tool results.",
+      "timestamp": "2025-10-03T08:47:38.070297"
+    },
+    {
+      "type": "human",
+      "content": "Get weather for Tokyo, find Wikipedia info about Tokyo, then calculate temperature in Fahrenheit if it was 10 degrees warmer",
+      "timestamp": "2025-10-03T08:47:38.070306"
+    },
+    {
+      "type": "ai",
+      "content": "The weather in Tokyo is partly cloudy, 24C (75F), 74% humidity. Tokyo is the capital and most populous city in Japan. If the temperature were 10 degrees warmer, it would be 93.2 degrees Fahrenheit.",
+      "timestamp": "2025-10-03T08:47:38.070314"
+    }
+  ],
+  "saved_at": "2025-10-03T08:47:38.070322"
+}

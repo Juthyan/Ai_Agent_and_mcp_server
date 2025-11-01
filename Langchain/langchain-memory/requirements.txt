@@ -1,0 +1,11 @@
+Flask
+langchain
+langchain-google-genai
+google-generativeai
+python-dotenv
+flask
+langchain
+langchain-google-genai
+langchain-community
+langchain-core
+requests

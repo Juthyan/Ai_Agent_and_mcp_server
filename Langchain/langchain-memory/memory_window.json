@@ -1,0 +1,31 @@
+{
+  "memory_type": "window",
+  "messages": [
+    {
+      "type": "ai",
+      "content": "Agent Status: Type: LangChain ReAct Agent, Model: Gemini 2.5 Flash, Memory: buffer (2 messages), Queries: 2, Tool Calls: 4, Errors: 0, Uptime: 0:00:11, Storage: 3 memory items, 11 tool results.",
+      "timestamp": "2025-10-03T08:41:55.659674"
+    },
+    {
+      "type": "human",
+      "content": "Get weather for Tokyo, find Wikipedia info about Tokyo, then calculate temperature in Fahrenheit if it was 10 degrees warmer",
+      "timestamp": "2025-10-03T08:41:55.659708"
+    },
+    {
+      "type": "ai",
+      "content": "The weather in Tokyo is partly cloudy, 24C (75F), 74% humidity. Tokyo is the capital and most populous city in Japan. If the temperature were 10 degrees warmer, it would be 93.2 degrees Fahrenheit.",
+      "timestamp": "2025-10-03T08:41:55.659718"
+    },
+    {
+      "type": "human",
+      "content": "🧠 Memory Management\nBuffer Memory\nStores all messages\nWindow Memory\nLast K interactions\nSummary Memory\nProgressive summarization\nHybrid Memory\nRecent + summarized\nToken Memory\nToken-based limits\nVector Memory\nSemantic similarity\nFile Memory\nPersistent storage\n📊 Agent Statistics  explain each of these",
+      "timestamp": "2025-10-03T08:41:55.659728"
+    },
+    {
+      "type": "ai",
+      "content": "**Memory Management:**\n*   **Buffer Memory:** Stores all messages in the conversation chronologically. It provides a complete history but can become very long and expensive for extended dialogues.\n*   **Window Memory:** Stores only the last `K` interactions (messages) of the conversation. It maintains a fixed-size context, preventing it from growing indefinitely, but discards older messages beyond the window.\n*   **Summary Memory:** Progressively summarizes the conversation over time. Instead of keeping all raw messages, it maintains a running summary, which reduces context length while attempting to retain the most important information.\n*   **Hybrid Memory:** Combines different memory strategies, often using a window for recent interactions (for detailed recall) and a summary for older parts of the conversation (for high-level context).\n*   **Token Memory:** Manages memory based on a token limit. When the total number of tokens in memory exceeds a predefined threshold, older messages are often dropped or summarized to make space for new ones, ensuring the context stays within an allowable token budget.\n*   **Vector Memory:** Stores conversational turns or specific pieces of information as vector embeddings. When new input arrives, it retrieves semantically similar past interactions from the vector store to provide relevant context, enabling recall based on meaning rather than strict chronology or recency.\n*   **File Memory:** Stores conversation history or other persistent data in a file. This allows the agent to retain information across different sessions or even if the agent process restarts, providing long-term persistence.\n\n**Agent Statistics:**\n*   **Agent Statistics:** Refers to the collection and analysis of data about an agent's performance, usage patterns, and operational metrics. This can include information such as:\n    *   Number of tasks completed\n    *   Frequency of tool usage\n    *   Latency of responses\n    *   Token consumption (input and output)\n    *   Error rates or failure points\n    *   Computational cost\n    *   Memory usage\n    These statistics are vital for monitoring, evaluating, and optimizing the agent's efficiency, effectiveness, and resource consumption.",
+      "timestamp": "2025-10-03T08:41:55.659736"
+    }
+  ],
+  "saved_at": "2025-10-03T08:41:55.659744"
+}
